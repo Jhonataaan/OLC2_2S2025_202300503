@@ -50,6 +50,9 @@ Result interpretArrayAccessExpresion(AbstractExpresion* self, Context* ctx) {
         registrarError("Semántico", "Símbolo no contiene array válido", ctx && ctx->ambito? ctx->ambito: "Global", self->linea, self->columna);
         return nuevoErrorResultado();
     }
+    if(idx < 0) {
+        idx = arrRes->length + idx;
+    }
     if (idx < 0 || idx >= arrRes->length) {
         registrarError("Semántico", "Índice fuera de rango", ctx && ctx->ambito? ctx->ambito: "Global", n->indexExpr->linea, n->indexExpr->columna);
         return nuevoErrorResultado();

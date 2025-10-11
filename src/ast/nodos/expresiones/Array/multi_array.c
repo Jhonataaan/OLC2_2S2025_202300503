@@ -96,6 +96,7 @@ static Result interpretMultiAccess(AbstractExpresion* self, Context* ctx){
         }
         int iv = *(int*)ir.valor;
         int dimSize = arr->shape ? arr->shape[d] : 0;
+        if (iv < 0) iv = dimSize + iv;
         if (iv < 0 || iv >= dimSize) {
             registrarError("Semántico", "Índice fuera de rango", ctx&&ctx->ambito?ctx->ambito:"Global", idxExpr->linea, idxExpr->columna);
             return nuevoErrorResultado();
@@ -104,7 +105,7 @@ static Result interpretMultiAccess(AbstractExpresion* self, Context* ctx){
         for (int k = d + 1; k < arr->numDims; ++k) {
             stride *= (long)(arr->shape ? arr->shape[k] : 0);
         }
-        offset += (long)iv * stride;
+    offset += (long)iv * stride;
     }
     if(offset <0 || offset >= arr->length){
         registrarError("Semántico", "Offset fuera de rango", ctx&&ctx->ambito?ctx->ambito:"Global", self->linea, self->columna);
@@ -164,7 +165,8 @@ static Result interpretMultiElemAssign(AbstractExpresion* self, Context* ctx){
         Result ir = idxExpr->interpret(idxExpr, ctx);
         if(ir.isError || ir.tipo!=INT){ registrarError("Semántico", "Índice no entero", ctx&&ctx->ambito?ctx->ambito:"Global", idxExpr->linea, idxExpr->columna); return nuevoErrorResultado(); }
         int iv = *(int*)ir.valor; int dimSize = arr->shape?arr->shape[d]:0;
-        if(iv<0 || iv>=dimSize){ registrarError("Semántico", "Índice fuera de rango", ctx&&ctx->ambito?ctx->ambito:"Global", idxExpr->linea, idxExpr->columna); return nuevoErrorResultado(); }
+            if(iv< 0) iv = dimSize + iv;
+            if(iv<0 || iv>=dimSize){ registrarError("Semántico", "Índice fuera de rango", ctx&&ctx->ambito?ctx->ambito:"Global", idxExpr->linea, idxExpr->columna); return nuevoErrorResultado(); }
         offset += (long)iv * stride; stride *= dimSize;
     }
     if(offset<0 || offset>=arr->length){ registrarError("Semántico", "Offset fuera de rango", ctx&&ctx->ambito?ctx->ambito:"Global", self->linea, self->columna); return nuevoErrorResultado(); }
