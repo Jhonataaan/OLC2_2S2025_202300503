@@ -23,7 +23,8 @@ OBJ_SRC := $(patsubst $(SRC)/%.c,$(BUILD)/%.o,$(SRC_FILES))
 OBJ_GEN := $(BUILD)/parser.tab.o $(BUILD)/lex.yy.o
 OBJ_ALL := $(OBJ_SRC) $(OBJ_GEN)
 
-all: $(BUILD)/javalang-gui
+//PRUEBA EN RAMA SOLUCION
+all: $(BUILD)/javalang
 
 $(BUILD):
 	mkdir -p $(BUILD)
